@@ -1,0 +1,514 @@
+// #include <iostream>
+// #include <vector>
+// #include <algorithm>
+//
+// using namespace std;
+//
+// /
+//  * @brief Reads a matrix of size N x M from the console.
+//  * @param N Number of rows.
+//  * @param M Number of columns.
+//  * @return The created N x M matrix.
+//  */
+// vector<vector<int>> inputMatrix(int N, int M) {
+//     // Creates an N x M matrix, initialized to zeros
+//     vector<vector<int>> matrix(N, vector<int>(M));
+//
+//     cout << "Enter the elements for the " << N << "x" << M << " matrix (input " << N * M << " numbers):" << endl;
+//
+//     for (int i = 0; i < N; ++i) {
+//         for (int j = 0; j < M; ++j) {
+//             // Input element [i][j]
+//             cin >> matrix[i][j];
+//         }
+//     }
+//     cout << "Matrix input complete." << endl;
+//     return matrix;
+// }
+// /
+//  * @brief Prints the matrix to the console.
+//  * @param matrix A constant reference to the matrix to display.
+//  */
+// void displayMatrix(const vector<vector<int>>& matrix) {
+//     if (matrix.empty()  matrix[0].empty()) {
+//         cout << "Matrix is empty." << endl;
+//         return;
+//     }
+//
+//     int N = matrix.size();
+//     int M = matrix[0].size();
+//
+//     cout << "Displaying " << N << "x" << M << " Matrix:" << endl;
+//     for (int i = 0; i < N; ++i) {
+//         for (int j = 0; j < M; ++j) {
+//             // Use spacing for readability
+//             cout << matrix[i][j] << " ";
+//         }
+//         cout << endl; // New line after each row
+//     }
+// }
+// /**
+//  * @brief Calculates the sum of all elements in the matrix.
+//  * @param matrix A constant reference to the matrix.
+//  * @return The total sum of all elements (using long long to prevent overflow).
+//  */
+// long long sumOfMatrix(const vector<vector<int>>& matrix) {
+//     long long total_sum = 0;
+//
+//     // Iterate over rows (i)
+//     for (int i = 0; i < matrix.size(); ++i) {
+//         // Iterate over columns (j)
+//         for (int j = 0; j < matrix[i].size(); ++j) {
+//             total_sum += matrix[i][j];
+//         }
+//     }
+//     return total_sum;
+// }
+// /**
+//  * @brief Finds the maximum element in each row of the matrix.
+//  * @param matrix A constant reference to the matrix.
+//  * @return A vector containing the maximum value for each row.
+//  */
+// vector<int> rowWiseMaximum(const vector<vector<int>>& matrix) {
+//     vector<int> max_values;
+//
+//     if (matrix.empty()) {
+//         return max_values;
+//     }
+//
+//     // Iterate over each row
+//     for (const auto& row : matrix) {
+//         if (row.empty()) {
+//             continue;
+//         }
+//
+//         // Use std::max_element from <algorithm> for efficiency
+//         int max_in_row = *max_element(row.begin(), row.end());
+//
+//         max_values.push_back(max_in_row);
+//     }
+//     return max_values;
+// }
+// /**
+//  * @brief Calculates the sum of elements for each column in the matrix.
+//  * @param matrix A constant reference to the matrix.
+//  * @return A vector containing the sum of each column.
+//  */
+// vector<int> columnWiseSum(const vector<vector<int>>& matrix) {
+//     if (matrix.empty()  matrix[0].empty()) {
+//         return {};
+//     }
+//
+//     int N = matrix.size();       // Number of rows
+//     int M = matrix[0].size();    // Number of columns
+//
+//     // Vector to store column sums, size M
+//     vector<int> column_sums(M, 0);
+//
+//     // Outer loop for columns (j)
+//     for (int j = 0; j < M; ++j) {
+//         // Inner loop for rows (i)
+//         for (int i = 0; i < N; ++i) {
+//             column_sums[j] += matrix[i][j];
+//         }
+//     }
+//     return column_sums;
+// }
+// /**
+//  * @brief Calculates the sum of the main diagonal (top-left to bottom-right)
+//  * of a square matrix.
+//  * @param matrix A constant reference to the square matrix.
+//  * @return The sum of the main diagonal elements.
+//  */
+// int diagonalSum(const vector<vector<int>>& matrix) {
+//     int N = matrix.size();
+//
+//     // Check if it is a valid square matrix
+//     if (N == 0 || N != matrix[0].size()) {
+
+//         cout << "Error: Matrix is not square." << endl;
+//         return 0;
+//     }
+//
+//     int sum = 0;
+//     // Main diagonal elements are matrix[i][i]
+//     for (int i = 0; i < N; ++i) {
+//         sum += matrix[i][i];
+//     }
+
+#include <iostream>
+#include <vector>
+#include <algorithm> 
+
+using namespace std;
+
+/**
+ * @brief Reads a matrix of size N x M from the console.
+ * @param N Number of rows.
+ * @param M Number of columns.
+ * @return The created N x M matrix.
+ */
+vector<vector<int>> inputMatrix(int N, int M) {
+    // Creates an N x M matrix, initialized to zeros
+    vector<vector<int>> matrix(N, vector<int>(M));
+
+    cout << "Enter the elements for the " << N << "x" << M << " matrix (input " << N * M << " numbers):" << endl;
+    
+    for (int i = 0; i < N; ++i) {
+        for (int j = 0; j < M; ++j) {
+            // Input element [i][j]
+            cin >> matrix[i][j];
+        }
+    }
+    cout << "Matrix input complete." << endl;
+    return matrix;
+}
+
+/**
+ * @brief Prints the matrix to the console.
+ * @param matrix A constant reference to the matrix to display.
+ */
+void displayMatrix(const vector<vector<int>>& matrix) {
+    if (matrix.empty() || matrix[0].empty()) {
+        cout << "Matrix is empty." << endl;
+        return;
+    }
+
+    int N = matrix.size(); 
+    int M = matrix[0].size(); 
+
+    cout << "Displaying " << N << "x" << M << " Matrix:" << endl;
+    for (int i = 0; i < N; ++i) {
+        for (int j = 0; j < M; ++j) {
+            // Use spacing for readability
+            cout << matrix[i][j] << " ";
+        }
+        cout << endl; // New line after each row
+    }
+}
+
+/**
+ * @brief Calculates the sum of all elements in the matrix.
+ * @param matrix A constant reference to the matrix.
+ * @return The total sum of all elements (using long long to prevent overflow).
+ */
+long long sumOfMatrix(const vector<vector<int>>& matrix) {
+    long long total_sum = 0; 
+    
+    // Iterate over rows (i)
+    for (int i = 0; i < matrix.size(); ++i) {
+        // Iterate over columns (j)
+        for (int j = 0; j < matrix[i].size(); ++j) {
+            total_sum += matrix[i][j];
+        }
+    }
+    return total_sum;
+}
+
+/**
+ * @brief Finds the maximum element in each row of the matrix.
+ * @param matrix A constant reference to the matrix.
+ * @return A vector containing the maximum value for each row.
+ */
+vector<int> rowWiseMaximum(const vector<vector<int>>& matrix) {
+    vector<int> max_values;
+    
+    if (matrix.empty()) {
+        return max_values;
+    }
+
+    // Iterate over each row
+    for (const auto& row : matrix) {
+        if (row.empty()) {
+            continue; 
+        }
+
+        // Use std::max_element from <algorithm> for efficiency
+        int max_in_row = *max_element(row.begin(), row.end());
+        
+        max_values.push_back(max_in_row);
+    }
+    return max_values;
+}
+
+/**
+ * @brief Calculates the sum of elements for each column in the matrix.
+ * @param matrix A constant reference to the matrix.
+ * @return A vector containing the sum of each column.
+ */
+vector<int> columnWiseSum(const vector<vector<int>>& matrix) {
+    if (matrix.empty() || matrix[0].empty()) {
+        return {};
+    }
+
+    int N = matrix.size();       // Number of rows
+    int M = matrix[0].size();    // Number of columns
+    
+    // Vector to store column sums, size M
+    vector<int> column_sums(M, 0); 
+
+    // Outer loop for columns (j)
+    for (int j = 0; j < M; ++j) {
+        // Inner loop for rows (i)
+        for (int i = 0; i < N; ++i) {
+            column_sums[j] += matrix[i][j];
+        }
+    }
+    return column_sums;
+}
+
+/**
+ * @brief Calculates the sum of the main diagonal (top-left to bottom-right) 
+ * of a square matrix.
+ * @param matrix A constant reference to the square matrix.
+ * @return The sum of the main diagonal elements.
+ */
+int diagonalSum(const vector<vector<int>>& matrix) {
+    int N = matrix.size(); 
+
+    // Check if it is a valid square matrix
+    if (N == 0 || N != matrix[0].size()) {
+        cout << "Error: Matrix is not square." << endl;
+        return 0; 
+    }
+
+    int sum = 0;
+    // Main diagonal elements are matrix[i][i]
+    for (int i = 0; i < N; ++i) {
+        sum += matrix[i][i];
+    }
+    
+    return sum;
+}
+
+/**
+ * @brief Finds the transpose of a matrix.
+ * @param matrix A constant reference to the original M x N matrix.
+ * @return The transposed N x M matrix.
+ */
+vector<vector<int>> transposeMatrix(const vector<vector<int>>& matrix) {
+    if (matrix.empty()) {
+        return {};
+    }
+
+    int M = matrix.size();    // Original rows
+    int N = matrix[0].size(); // Original columns
+
+    // New matrix will be N x M
+    vector<vector<int>> transpose(N, vector<int>(M));
+
+    // Formula: Transpose[j][i] = Original[i][j]
+    for (int i = 0; i < M; ++i) {
+        for (int j = 0; j < N; ++j) {
+            transpose[j][i] = matrix[i][j];
+        }
+    }
+    return transpose;
+}
+
+/**
+ * @brief Adds two matrices A and B of the same size N x M.
+ * @param A A constant reference to the first matrix.
+ * @param B A constant reference to the second matrix.
+ * @return The resulting matrix C = A + B, or an empty matrix if dimensions don't match.
+ */
+vector<vector<int>> addMatrices(const vector<vector<int>>& A, 
+                                 const vector<vector<int>>& B) {
+    // Check for dimension compatibility
+    if (A.empty()  B.empty()  
+        A.size() != B.size() || 
+        A[0].size() != B[0].size()) {
+        
+        cout << "Error: Matrix dimensions do not match for addition." << endl;
+        return {}; 
+    }
+
+    int N = A.size();
+    int M = A[0].size();
+    
+    // Resulting matrix C has the same size
+    vector<vector<int>> C(N, vector<int>(M));
+
+    // Element-wise addition: C[i][j] = A[i][j] + B[i][j]
+    for (int i = 0; i < N; ++i) {
+        for (int j = 0; j < M; ++j) {
+            C[i][j] = A[i][j] + B[i][j];
+        }
+    }
+    return C;
+}
+
+/**
+ * @brief Multiplies two matrices A (N x K) and B (K x M).
+ * @param A A constant reference to the first matrix.
+ * @param B A constant reference to the second matrix.
+ * @return The resulting N x M matrix C = A * B, or an empty matrix if multiplication is impossible.
+ */
+vector<vector<int>> multiplyMatrices(const vector<vector<int>>& A, 
+                                     const vector<vector<int>>& B) {
+    if (A.empty() || B.empty()) {
+        return {};
+    }
+
+    int N = A.size();      // Rows of A
+    int K = A[0].size();   // Columns of A / Rows of B
+    int M = B[0].size();   // Columns of B
+
+    // Condition for multiplication: Columns of A must equal Rows of B
+    if (K != B.size()) {
+        cout << "Error: Cannot multiply matrices. Columns of A (" << K << ") != Rows of B (" << B.size() << ")." << endl;
+        return {}; 
+    }
+    
+    // Resulting matrix C will be N x M
+    vector<vector<int>> C(N, vector<int>(M, 0));
+
+    // Formula: C[i][j] = Sum(A[i][k] * B[k][j]) for k=0..K-1
+    for (int i = 0; i < N; ++i) { // Rows of C (and A)
+        for (int j = 0; j < M; ++j) { // Columns of C (and B)
+            for (int k = 0; k < K; ++k) { // Inner index (Columns of A / Rows of B)
+                C[i][j] += A[i][k] * B[k][j];
+            }
+        }
+    }
+    return C;
+}
+
+/**
+ * @brief Rotates a square matrix 90 degrees clockwise in-place.
+ * @param matrix A reference to the square matrix to be rotated.
+ */
+void rotateMatrix90Clockwise(vector<vector<int>>& matrix) {
+    if (matrix.empty() || matrix.size() != matrix[0].size()) {
+        cout << "Error: Matrix is empty or not square." << endl;
+        return;
+    }
+
+    int N = matrix.size();
+
+    // Step 1: Transpose the matrix (in-place)
+    for (int i = 0; i < N; ++i) {
+        for (int j = i + 1; j < N; ++j) {
+            // Swap matrix[i][j] and matrix[j][i]
+            swap(matrix[i][j], matrix[j][i]);
+        }
+    }
+    
+    // Step 2: Reverse each row
+    for (int i = 0; i < N; ++i) {
+        reverse(matrix[i].begin(), matrix[i].end());
+    }
+}
+/**
+ * @brief Rotates a square matrix 90 degrees clockwise in-place.
+ * @param matrix A reference to the square matrix to be rotated.
+ */
+void rotateMatrix90Clockwise(vector<vector<int>>& matrix) {
+    if (matrix.empty() || matrix.size() != matrix[0].size()) {
+        cout << "Error: Matrix is empty or not square." << endl;
+        return;
+    }
+
+    int N = matrix.size();
+
+    // Step 1: Transpose the matrix (in-place)
+    for (int i = 0; i < N; ++i) {
+        for (int j = i + 1; j < N; ++j) {
+            // Swap matrix[i][j] and matrix[j][i]
+            swap(matrix[i][j], matrix[j][i]);
+        }
+    }
+    
+    // Step 2: Reverse each row
+    for (int i = 0; i < N; ++i) {
+        reverse(matrix[i].begin(), matrix[i].end());
+    }
+}
+
+void problem13_find_maximum_element() {
+    cout << "\n--- Problem 13: Find Maximum Element ---" << endl;
+    vector<int> vec = readVector();
+    
+    if (vec.empty()) {
+        cout << "Output: Vector is empty." << endl;
+        return;
+    }
+
+    // Use std::max_element from <algorithm>
+    int max_val = *std::max_element(vec.begin(), vec.end());
+    
+    cout << "Output: " << endl;
+    cout << max_val << endl;
+}
+
+void problem14_count_occurrences() {
+    cout << "\n--- Problem 14: Count Occurrences ---" << endl;
+    vector<int> vec = readVector();
+
+    int x;
+    cout << "Enter the target value (x): ";
+    cin >> x;
+    
+    // Use std::count from <algorithm>
+    int count = std::count(vec.begin(), vec.end(), x);
+    
+    cout << "Output: " << endl;
+    cout << count << endl;
+}
+
+void problem15_remove_element_by_value() {
+    cout << "\n--- Problem 15: Remove Element by Value ---" << endl;
+    vector<int> vec = readVector();
+    
+    int x;
+    cout << "Enter the value to remove (x): ";
+    cin >> x;
+    
+    // Standard idiom for "erase-remove" using std::remove from <algorithm>
+    // 1. std::remove moves all non-matching elements to the front and returns 
+    //    an iterator to the new end of the range.
+    auto new_end = std::remove(vec.begin(), vec.end(), x);
+    
+    // 2. Erase the elements from the new end to the old end.
+    vec.erase(new_end, vec.end());
+    
+    cout << "Output: " << endl;
+    printVector(vec);
+}
+void problem16_reverse_a_vector() {
+    cout << "\n--- Problem 16: Reverse a Vector ---" << endl;
+    vector<int> vec = readVector();
+    
+    // Use std::reverse from <algorithm>
+    std::reverse(vec.begin(), vec.end());
+    
+    cout << "Output: " << endl;
+    printVector(vec);
+    
+    // Alternatively, you could print it backwards without modifying the vector:
+    // for (int i = vec.size() - 1; i >= 0; --i) { ... }
+}
+
+void problem17_insert_element_at_position() {
+    cout << "\n--- Problem 17: Insert Element at a Given Position ---" << endl;
+    vector<int> vec = readVector();
+    
+    int x, k;
+    cout << "Enter the value to insert (x): ";
+    cin >> x;
+    cout << "Enter the position (k, 0-based index): ";
+    cin >> k;
+
+    // Check if the position is valid
+    if (k < 0 || k > vec.size()) {
+        cout << "Error: Invalid insertion position." << endl;
+        return;
+    }
+    
+    // Use the insert method of std::vector
+    // It takes an iterator to the position *before* which the element is inserted.
+    vec.insert(vec.begin() + k, x);
+    
+    cout << "Output: " << endl;
+    printVector(vec);
+}
